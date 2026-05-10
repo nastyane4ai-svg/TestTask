@@ -1,0 +1,60 @@
+﻿@model IEnumerable<StudentRatingApp.Models.Student>
+
+@{
+    ViewData["Title"] = "Список студентов";
+}
+
+<h1>Рейтинг студентов</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Добавить студента
+    </a>
+
+    <a asp-action="ExportToTxt" class="btn btn-success">
+        Экспорт в TXT
+    </a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ФИО</th>
+            <th>Математика</th>
+            <th>Информатика</th>
+            <th>Физика</th>
+            <th>Общий балл</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.Math</td>
+                <td>@item.Informatics</td>
+                <td>@item.Physics</td>
+                <td>@item.TotalScore</td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.StudentId">
+                        Изменить
+                    </a>
+                    |
+                    <a asp-action="Details"
+                       asp-route-id="@item.StudentId">
+                        Подробнее
+                    </a>
+                    |
+                    <a asp-action="Delete"
+                       asp-route-id="@item.StudentId">
+                        Удалить
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

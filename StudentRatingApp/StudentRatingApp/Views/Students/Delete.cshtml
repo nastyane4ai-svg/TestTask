@@ -1,0 +1,19 @@
+﻿@model StudentRatingApp.Models.Student
+
+<h1>Удаление</h1>
+
+<h3>Удалить запись?</h3>
+
+<div>
+    <p>@Model.FullName</p>
+</div>
+
+<form asp-action="Delete">
+
+    <input type="hidden" asp-for="StudentId" />
+
+    <button type="submit" class="btn btn-danger">
+        Удалить
+    </button>
+
+</form>
